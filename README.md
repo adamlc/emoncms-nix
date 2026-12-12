@@ -189,7 +189,7 @@ php-fpm clears the environment, so the pool gets an explicit `PATH` (coreutils, 
 
 ## Local test VM on macOS (vfkit)
 
-`nix run .#vm` boots a standalone NixOS guest running this module (MariaDB, Redis and Mosquitto all local) under [vfkit](https://github.com/crc-org/vfkit), Apple's Virtualization.framework. An Apple Silicon Mac gets an aarch64-linux guest and an Intel Mac an x86_64-linux one.
+`nix run .#vm` boots a standalone NixOS guest running this module (MariaDB, Redis and Mosquitto all local) under [vfkit](https://github.com/crc-org/vfkit), Apple's Virtualization.framework. It needs an Apple Silicon Mac, which gets an aarch64-linux guest.
 
 ```sh
 nix run .#vm              # boot in this terminal; you're logged in as root; `poweroff` quits
@@ -202,7 +202,7 @@ nix run .#vm -- reset     # delete the VM's disks
 
 Open `http://<ip>/` (or `http://emoncms-vm.local/` via mDNS) and register the first user. The broker listens on `<ip>:1883` with user `emoncms`, password `emoncms`, so from the Mac `mosquitto_pub -h <ip> -u emoncms -P emoncms -t emon/test/power -m 100` creates an input.
 
-**You need a Linux builder.** The guest image is aarch64-linux (or x86_64-linux), which macOS can't build itself. Any remote or local Linux builder works; the simplest is nix-darwin's:
+**You need a Linux builder.** The guest image is aarch64-linux, which macOS can't build itself. Any remote or local Linux builder works; the simplest is nix-darwin's:
 
 ```nix
 nix.linux-builder.enable = true;   # aarch64-linux builder VM, for Apple Silicon

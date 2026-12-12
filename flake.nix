@@ -1,7 +1,7 @@
 {
   description = "Emoncms (OpenEnergyMonitor) packaged as native NixOS services";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
   outputs =
     { self, nixpkgs }:
@@ -24,7 +24,6 @@
         };
       darwinGuests = {
         aarch64-darwin = "aarch64-linux";
-        x86_64-darwin = "x86_64-linux";
       };
     in
     {
@@ -42,7 +41,6 @@
 
       nixosConfigurations = {
         vfkit-aarch64 = vfkitGuest "aarch64-linux";
-        vfkit-x86_64 = vfkitGuest "x86_64-linux";
       };
 
       apps = nixpkgs.lib.mapAttrs (
