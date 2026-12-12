@@ -13,7 +13,7 @@ Add the flake as an input to your system's flake and import its NixOS module:
 ```nix
 # flake.nix of your system
 {
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
   inputs.emoncms = {
     url = "github:adamlc/emoncms-nix";
     inputs.nixpkgs.follows = "nixpkgs";
@@ -43,7 +43,7 @@ Add the flake as an input to your system's flake and import its NixOS module:
 
 Then open `http://emoncms.lan/` and register. The first account becomes the admin.
 
-The module builds Emoncms and its PHP with your system's `pkgs`, so `follows` only saves a second nixpkgs in your lock file. It is built and tested against nixos-26.05. Pin a release with `github:adamlc/emoncms-nix/v1.0.0` and move to a newer tag when you choose; [CHANGELOG.md](CHANGELOG.md) says which Emoncms version each release pins and what changed. `github:adamlc/emoncms-nix` follows `main`, which you move with `nix flake update emoncms`.
+The module builds Emoncms and its PHP with your system's `pkgs`, so `follows` only saves a second nixpkgs in your lock file. It is built and tested against nixos-26.11; on nixos-26.05 the module still evaluates (it falls back to the php.ini string form there), but it is no longer tested. Pin a release with `github:adamlc/emoncms-nix/v1.1.0` and move to a newer tag when you choose; [CHANGELOG.md](CHANGELOG.md) says which Emoncms version each release pins and what changed. `github:adamlc/emoncms-nix` follows `main`, which you move with `nix flake update emoncms`.
 
 Flake outputs:
 
