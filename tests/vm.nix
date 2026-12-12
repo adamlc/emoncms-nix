@@ -134,6 +134,13 @@ in
         )
         machine.wait_until_succeeds(f"test -s /var/opt/emoncms/phpfina/{feedid}.dat", timeout=60)
 
+    with subtest("service-runner survives an idle queue"):
+        # Longer than redis-py 8's 5s socket timeout plus its retries, which
+        # used to kill service-runner's blocking BLPOP every ~70s.
+        machine.sleep(90)
+        restarts = machine.succeed("systemctl show -p NRestarts --value service-runner").strip()
+        assert restarts == "0", f"service-runner restarted {restarts} times while idle"
+
     with subtest("postprocess job through service-runner"):
         outid = create_feed(machine, apikey, "t", "f_x2")
         body = json.dumps({"process": "scalefeed", "input": feedid, "scale": 2, "output": outid})

@@ -6,6 +6,10 @@ From 1.0.0, only a major release (1.x → 2.0) changes module options or default
 
 ## [Unreleased]
 
+### Fixed
+
+- `service-runner` no longer crashes and restarts about every 70 seconds while no job is queued when your nixpkgs has redis-py 8 (nixos-26.11 and later). redis-py 8 added a default 5-second socket timeout that broke its blocking wait for jobs, so web UI jobs (backup export/import, sync, postprocess) could be delayed or lost.
+
 ## [1.0.0] - 2026-11-23
 
 Pins **Emoncms 12.2.1**, PHP 8.4.27, nixos-26.05.

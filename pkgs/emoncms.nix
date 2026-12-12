@@ -83,6 +83,13 @@ stdenvNoCC.mkDerivation {
     substituteInPlace $root/www/Modules/user/user_model.php \
       --replace-fail "'/var/opt/emoncms/gravatar'" "'/var/cache/emoncms/gravatar'"
 
+    # service-runner waits on BLPOP with no timeout, but redis-py 8 defaults
+    # socket_timeout to 5s, so on nixpkgs with redis-py 8 it died with
+    # TimeoutError roughly every 70s (after redis-py's retries) when idle.
+    substituteInPlace $root/www/scripts/services/service-runner/service-runner.py \
+      --replace-fail 'port=int(os.environ.get("REDIS_PORT", "6379")),' \
+                     'port=int(os.environ.get("REDIS_PORT", "6379")), socket_timeout=None,'
+
     ${lib.optionalString (lib.elem "backup" linkedModules) ''
       for f in $root/modules/backup/*.sh; do
         # The DB user may authenticate by unix socket and have no password;
