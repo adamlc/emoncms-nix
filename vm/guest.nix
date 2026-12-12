@@ -29,7 +29,6 @@ in
 
   ## Boot: systemd-boot from the ESP, UKI built from this configuration.
   boot.loader.grub.enable = false;
-  boot.initrd.systemd.enable = true;
   boot.initrd.availableKernelModules = [
     "virtio_pci"
     "virtio_blk"
@@ -44,6 +43,7 @@ in
   ];
 
   image.repart = {
+    enable = true;
     name = "emoncms-vm";
     sectorSize = 512;
     partitions = {

@@ -617,13 +617,22 @@ in
           pkgs.util-linux
           pkgs.which
         ];
-        phpOptions = ''
-          max_execution_time = 300
-          post_max_size = 3G
-          upload_max_filesize = 3G
-          upload_tmp_dir = ${cfg.dataDir}/backup/uploads
-          expose_php = Off
-        '';
+        phpOptions =
+          let
+            opts = {
+              max_execution_time = "300";
+              post_max_size = "3G";
+              upload_max_filesize = "3G";
+              upload_tmp_dir = "${cfg.dataDir}/backup/uploads";
+              expose_php = "Off";
+            };
+          in
+          # Before 26.11 this option only takes a php.ini string; 26.11 takes
+          # an attribute set and warns on the string.
+          if lib.versionAtLeast lib.trivial.release "26.11" then
+            opts
+          else
+            lib.concatStrings (lib.mapAttrsToList (k: v: "${k} = ${v}\n") opts);
         settings = {
           "listen.owner" = config.services.nginx.user;
           "listen.group" = config.services.nginx.group;

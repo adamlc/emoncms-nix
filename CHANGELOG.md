@@ -6,6 +6,22 @@ From 1.0.0, only a major release (1.x → 2.0) changes module options or default
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-12
+
+Pins **Emoncms 12.2.1**, PHP 8.4.28, nixos-26.11.
+
+### Changed
+
+- The flake's own nixpkgs moves from nixos-26.05 to nixos-26.11 (PHP 8.4.27 → 8.4.28). This affects the flake's `packages` outputs, the VM tests and the macOS test VM. The NixOS module uses your system's nixpkgs either way, so if you only import `nixosModules.default`, nothing changes.
+
+### Fixed
+
+- No more ``Using a string for `services.phpfpm.pools.emoncms.phpOptions` is deprecated`` warning on nixpkgs 26.11 and later. Earlier nixpkgs, which only accept the string, still get it.
+
+### Removed
+
+- The macOS test VM (`nix run .#vm`) no longer supports Intel Macs, and `nixosConfigurations.vfkit-x86_64` is gone, because nixpkgs 26.11 dropped x86_64-darwin. Apple Silicon Macs are unaffected.
+
 ## [1.0.1] - 2026-12-12
 
 Pins **Emoncms 12.2.1**, PHP 8.4.27, nixos-26.05.
@@ -87,7 +103,8 @@ Pins **Emoncms 11.9.10**, PHP 8.4, nixos-26.05.
 - NixOS VM tests for x86_64-linux and aarch64-linux, covering MQTT input, feeds, postprocess, sync and a backup export/import round trip.
 - `nix run .#vm`, a vfkit test VM for macOS.
 
-[Unreleased]: https://github.com/adamlc/emoncms-nix/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/adamlc/emoncms-nix/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/adamlc/emoncms-nix/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/adamlc/emoncms-nix/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/adamlc/emoncms-nix/compare/v0.2.1...v1.0.0
 [0.2.1]: https://github.com/adamlc/emoncms-nix/compare/v0.2.0...v0.2.1
