@@ -6,6 +6,14 @@ From 1.0.0, only a major release (1.x → 2.0) changes module options or default
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-12
+
+Pins **Emoncms 12.2.1**, PHP 8.4.27, nixos-26.05.
+
+### Fixed
+
+- `service-runner` no longer crashes and restarts about every 70 seconds while no job is queued when your nixpkgs has redis-py 8 (nixos-26.11 and later). redis-py 8 added a default 5-second socket timeout that broke its blocking wait for jobs, so web UI jobs (backup export/import, sync, postprocess) could be delayed or lost.
+
 ## [1.0.0] - 2026-11-23
 
 Pins **Emoncms 12.2.1**, PHP 8.4.27, nixos-26.05.
@@ -79,7 +87,8 @@ Pins **Emoncms 11.9.10**, PHP 8.4, nixos-26.05.
 - NixOS VM tests for x86_64-linux and aarch64-linux, covering MQTT input, feeds, postprocess, sync and a backup export/import round trip.
 - `nix run .#vm`, a vfkit test VM for macOS.
 
-[Unreleased]: https://github.com/adamlc/emoncms-nix/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/adamlc/emoncms-nix/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/adamlc/emoncms-nix/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/adamlc/emoncms-nix/compare/v0.2.1...v1.0.0
 [0.2.1]: https://github.com/adamlc/emoncms-nix/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/adamlc/emoncms-nix/compare/v0.1.0...v0.2.0
