@@ -174,7 +174,7 @@ in
     package = mkOption {
       type = types.package;
       default = pkgs.callPackage ../pkgs/emoncms.nix { };
-      defaultText = lib.literalExpression "emoncms 12.2.1 with graph, dashboard, app, device, sync, postprocess, backup";
+      defaultText = lib.literalExpression "emoncms 12.2.7 with graph, dashboard, app, device, sync, postprocess, backup";
       description = ''
         Emoncms tree. Override `modules` / `linkedModules` on it to change which
         modules are installed, e.g. `pkgs.emoncms.override { linkedModules = [ "postprocess" ]; }`.
