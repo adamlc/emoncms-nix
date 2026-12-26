@@ -1,7 +1,6 @@
-# Pinned upstream sources. Emoncms core 12.2.1 (2026-11-10, the stable branch
-# head), plus each module's release on its stable branch, except sync, which
-# is pinned to master for the upstream fix to the uploader's startup feed
-# list load. Versions are those in each commit's module.json.
+# Pinned upstream sources. Emoncms core 12.2.7 (2026-12-23, the stable branch
+# head), plus each module's release on its stable branch. Versions are those in
+# each commit's module.json.
 { fetchFromGitHub }:
 let
   gh =
@@ -17,19 +16,19 @@ let
 in
 {
   emoncms = {
-    version = "12.2.1";
+    version = "12.2.7";
     src =
-      gh "emoncms" "emoncms" "148764d238cfd66ac8b527cac1de22f06cb06ff4"
-        "sha256-RGDG9J9a3wuqbEsnQguZD1wmGOWAb6qubp1KdYf+zJI=";
+      gh "emoncms" "emoncms" "ae06a4e93483739b52ddff51f3fbd1db6a9f659c"
+        "sha256-hPvYCnUmkhoOH89ZyGjjrW3jxpjP61bg9KdzV0ug6Jw=";
   };
 
   # Installed directly into Modules/<name>
   modules = {
     graph = {
-      version = "3.5.0";
+      version = "3.5.1";
       src =
-        gh "emoncms" "graph" "70a249c4380d25f2965a644433dd4bda0f0ad1fd"
-          "sha256-fx4f3HVOpgBvkgMOkmIcCQio5lV+DrAnF+cEnvTVqp0=";
+        gh "emoncms" "graph" "a4249767f3dbbfa1a9a85d5c93d2143602a4a5f1"
+          "sha256-YHweiQ8/YYCryyZ3IOQwarQRc8G6Rmsouro6f2zWAms=";
     };
     dashboard = {
       version = "4.2.1";
@@ -38,40 +37,38 @@ in
           "sha256-nrCcztccXedt1Pl2WtKRc10TvNNumJqX9EXXJR8ebYY=";
     };
     app = {
-      version = "3.8.4";
+      version = "3.8.7";
       src =
-        gh "emoncms" "app" "5a91cba18ac08c8dbe8e33811f12ea915b04399b"
-          "sha256-01Tl8FL8VfG3kD3hxTb25eA+99moZFaarMzwlR5ZdsM=";
+        gh "emoncms" "app" "b23229b3d7ddfeeea11a6aab9220cdc6f82fe6ec"
+          "sha256-0nvfRrke8SQJMVv7SSebS19SqmNCW1e/C7Z/luVf+6M=";
     };
     device = {
-      version = "2.6.2";
+      version = "2.6.4";
       src =
-        gh "emoncms" "device" "a72109f8665f0cadd299aea60aae8ecc5fe19380"
-          "sha256-mVwGP8aR+hLgBIKaa9l98p1KLVBdFiapACFmo5x8lkA=";
+        gh "emoncms" "device" "e0cda2ae3c09af38303fee347ec4b8bcce19f224"
+          "sha256-LWqy/rDd+bAh7odFKV96kh8UhrcyfmvrHIzIJEtr2+Y=";
     };
   };
 
   # Installed under <emoncms_dir>/modules/<name>, with <name>-module symlinked into Modules/
   linkedModules = {
     sync = {
-      # master: 3.6.0 plus "Retry feed list load instead of idling forever",
-      # which replaces this flake's own patch for the same bug.
-      version = "3.6.0";
+      version = "3.6.2";
       src =
-        gh "emoncms" "sync" "c3838f2edf1a0f47cafeeea0762a1adb78b324ce"
-          "sha256-NBctwyBHzr48pFveqSFvzg9r8pKHq5hthyU6UHuCDKU=";
+        gh "emoncms" "sync" "979c63005e9e385996c1bac8c054412f4b486efa"
+          "sha256-qbyktsoaZCbYsv/uaVx7OOx6+WUCayf2hOngx5G3ErY=";
     };
     postprocess = {
-      version = "2.8.0";
+      version = "2.8.2";
       src =
-        gh "emoncms" "postprocess" "81eccb16e89c12216fc9328c56f63b07917c114d"
-          "sha256-qtTwZM1AD+QWmWNFXLaXCzHXUyoIOqQ5ZAPU9JrGCuk=";
+        gh "emoncms" "postprocess" "fab1602c4d88c818c90d5b3d9ad1a9389aec1937"
+          "sha256-CXAiXr/a9muDey9qkjA4dWtz0h90se5S9p+z6Qd7igg=";
     };
     backup = {
-      version = "2.6.0";
+      version = "2.6.1";
       src =
-        gh "emoncms" "backup" "3aad63259e3e3bd1ce13ac67d08fee9f45c9d4a7"
-          "sha256-JY5qVNdvJM0iRubbJX7DcP1bLIrrua+k3ixMORnNLrI=";
+        gh "emoncms" "backup" "0795d51cb38d2496fa32adfb32b16e5357bd8d63"
+          "sha256-ESVH/WFlj69Lo8omoerrYAFFodhXkSjd2+adVuEd4/k=";
     };
   };
 

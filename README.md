@@ -2,7 +2,7 @@
 
 [![check](https://github.com/adamlc/emoncms-nix/actions/workflows/check.yml/badge.svg)](https://github.com/adamlc/emoncms-nix/actions/workflows/check.yml)
 
-Emoncms 12.2.1 as native NixOS services: a read-only package, a php-fpm pool behind nginx, and one systemd unit per background worker. It replaces the all-in-one s6 container from [Open-Building-Management/emoncms](https://github.com/Open-Building-Management/emoncms), which was used as the behavioural reference.
+Emoncms 12.2.7 as native NixOS services: a read-only package, a php-fpm pool behind nginx, and one systemd unit per background worker. It replaces the all-in-one s6 container from [Open-Building-Management/emoncms](https://github.com/Open-Building-Management/emoncms), which was used as the behavioural reference.
 
 It is in real use: an existing installation has been moved from that container onto this module and runs day to day, with MQTT input, feeds, dashboards and the background workers all working. The flake is meant to be usable as-is by anyone running NixOS; see [Migrating from the Docker container](#migrating-from-the-docker-container) if you are coming from the container.
 
@@ -43,7 +43,7 @@ Add the flake as an input to your system's flake and import its NixOS module:
 
 Then open `http://emoncms.lan/` and register. The first account becomes the admin.
 
-The module builds Emoncms and its PHP with your system's `pkgs`, so `follows` only saves a second nixpkgs in your lock file. It is built and tested against nixos-26.11; on nixos-26.05 the module still evaluates (it falls back to the php.ini string form there), but it is no longer tested. Pin a release with `github:adamlc/emoncms-nix/v1.1.0` and move to a newer tag when you choose; [CHANGELOG.md](CHANGELOG.md) says which Emoncms version each release pins and what changed. `github:adamlc/emoncms-nix` follows `main`, which you move with `nix flake update emoncms`.
+The module builds Emoncms and its PHP with your system's `pkgs`, so `follows` only saves a second nixpkgs in your lock file. It is built and tested against nixos-26.11; on nixos-26.05 the module still evaluates (it falls back to the php.ini string form there), but it is no longer tested. Pin a release with `github:adamlc/emoncms-nix/v1.1.1` and move to a newer tag when you choose; [CHANGELOG.md](CHANGELOG.md) says which Emoncms version each release pins and what changed. `github:adamlc/emoncms-nix` follows `main`, which you move with `nix flake update emoncms`.
 
 Flake outputs:
 
@@ -79,7 +79,7 @@ Paths:
 
 | Path | Contents |
 |---|---|
-| `/nix/store/…-emoncms-12.2.1/share/emoncms/www` | Web root: core + graph, dashboard, app, device in `Modules/` |
+| `/nix/store/…-emoncms-12.2.7/share/emoncms/www` | Web root: core + graph, dashboard, app, device in `Modules/` |
 | `…/share/emoncms/modules/{sync,postprocess,backup}` | Linked modules (the container's `/opt/emoncms/modules`), with `<name>-module` symlinked into `Modules/` |
 | `/var/opt/emoncms/{phpfina,phptimeseries,backup}` | Data (`dataDir`, upstream's default location) |
 | `/var/log/emoncms` | `emoncms.log` and job logs (`logDir`) |
@@ -93,7 +93,7 @@ Emoncms reads `default-settings.ini` and overlays `settings.ini`, which must sit
 
 ```ini
 display_errors = false
-emoncms_dir = '/nix/store/…-emoncms-12.2.1/share/emoncms'
+emoncms_dir = '/nix/store/…-emoncms-12.2.7/share/emoncms'
 openenergymonitor_dir = '/var/empty'
 
 [sql]
@@ -268,7 +268,7 @@ The upload limit is 3 GB. For a larger archive use route 2.
 
 Take a DB dump before any upgrade (`mysqldump emoncms`): a NixOS rollback does not roll back the database. Since 11.16 Emoncms rehashes each password to bcrypt when its owner logs in, so going back to 11.9.10 afterwards without the dump locks those users out.
 
-Emoncms 12 core and the modules' Bootstrap 5 releases only work together (see upstream's `docs/developer/notes/bootstrap5-release.md` for the matching versions), so move core and all seven modules at once. Going from 11.19.8 to 12.2.1 changes neither the schema nor the `settings.ini` keys.
+Emoncms 12 core and the modules' Bootstrap 5 releases only work together (see upstream's `docs/developer/notes/bootstrap5-release.md` for the matching versions), so move core and all seven modules at once. Going from 11.19.8 to 12.2.1 changes neither the schema nor the `settings.ini` keys; going from 12.2.1 to 12.2.7 only adds an index to the My Heatpump daily stats table.
 
 ## Verification
 
@@ -296,7 +296,7 @@ Not verified:
 3. **The export log always ends "completed with ERRORS"**, because of the `systemctl stop feedwriter` and `cd /boot` (Raspberry Pi) steps. The archive itself is fine.
 4. **Edge cases of the `.htaccess` translation.** Odd paths, such as ones containing spaces or `%2F`, haven't been compared against Apache. An encoded `&` was checked against nginx directly (it stays escaped), but not in the VM test.
 5. **Remote MariaDB/Redis** (`createLocally = false` with `passwordFile`) is implemented but not covered by the test.
-6. **Version choices.** Core is the 12.2.1 release and the modules are their stable-branch releases: graph 3.5.0, dashboard 4.2.1, app 3.8.4, device 2.6.2, postprocess 2.8.0, backup 2.6.0. Sync is pinned to a master commit (3.6.0 plus the upstream fix for the uploader idling when the remote is unreachable at startup). The VM test covers inputs, feeds, postprocess, sync and backup, but the Bootstrap 5 pages (dashboards, apps, graphs) have only been checked to load without PHP errors, not clicked through in a browser.
+6. **Version choices.** Core is the 12.2.7 release and the modules are their stable-branch releases: graph 3.5.1, dashboard 4.2.1, app 3.8.7, device 2.6.4, sync 3.6.2, postprocess 2.8.2, backup 2.6.1. The VM test covers inputs, feeds, postprocess, sync and backup, but the Bootstrap 5 pages (dashboards, apps, graphs) have only been checked to load without PHP errors, not clicked through in a browser.
 7. **The vfkit launcher has been run on one Mac**, where the guest booted and the web login worked. Other commands, such as `reset`, haven't been checked there. Before that, the x86_64 guest image was built and booted under QEMU with the same disk layout (virtio root disk, a second disk with serial `emoncms-data`, virtio console on hvc0). That checked the root grows to fill its disk, `/var` is formatted on first boot and survives a rebuilt image, and Emoncms, MQTT input and SSH work.
 
 ## Licence

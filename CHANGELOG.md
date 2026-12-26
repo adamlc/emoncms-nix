@@ -6,6 +6,33 @@ From 1.0.0, only a major release (1.x → 2.0) changes module options or default
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-26
+
+Pins **Emoncms 12.2.7**, PHP 8.4.28, nixos-26.11.
+
+### Changed
+
+- **Emoncms moves from 12.2.1 to 12.2.7.** No configuration change is needed. The one schema change is a new index on the My Heatpump app's daily stats table, added when `emoncms-setup` runs. Take a database dump (`mysqldump emoncms`) before switching anyway: a NixOS rollback does not roll back the database.
+- Modules move with it: graph 3.5.0 → 3.5.1, app 3.8.4 → 3.8.7, device 2.6.2 → 2.6.4, sync 3.6.0 → 3.6.2, postprocess 2.8.0 → 2.8.2, backup 2.6.0 → 2.6.1. Dashboard stays at 4.2.1.
+- The My Heatpump app has totals by mode (space heating, water heating, cooling) for the last year or all time, period buttons on its charts, and much faster daily stats processing.
+- Postprocess has a new `backfillfeed` process, which extends a stopped feed from another feed.
+- The Backup page shows the size of the export archive next to its download link.
+- `user/auth.json` only returns the write API key to accounts with write access.
+- The mobile app panel is gone from the account page.
+
+### Fixed
+
+- The Redis flush and disk stats reset buttons on the admin system information page work again.
+- Process lists that keep state in Redis ignore null inputs and non-numeric stored state.
+- The postprocess `exportcalc` process reads the settings it declares.
+
+### Security
+
+- Input and feed process lists can only be set by the owner of the input or feed, and process list badges are escaped.
+- Email verification keys only work for the address they were sent to.
+- Apps no longer read other users' private feeds on the server, device templates can only use your own inputs and feeds, and basic_formula postprocess jobs check access to the feeds they read.
+- Remote API keys are no longer sent to the browser by the Sync page, nor device keys by `device/list` with read-only access. Graph views validate their URL parameters.
+
 ## [1.1.0] - 2026-12-12
 
 Pins **Emoncms 12.2.1**, PHP 8.4.28, nixos-26.11.
@@ -103,7 +130,8 @@ Pins **Emoncms 11.9.10**, PHP 8.4, nixos-26.05.
 - NixOS VM tests for x86_64-linux and aarch64-linux, covering MQTT input, feeds, postprocess, sync and a backup export/import round trip.
 - `nix run .#vm`, a vfkit test VM for macOS.
 
-[Unreleased]: https://github.com/adamlc/emoncms-nix/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/adamlc/emoncms-nix/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/adamlc/emoncms-nix/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/adamlc/emoncms-nix/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/adamlc/emoncms-nix/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/adamlc/emoncms-nix/compare/v0.2.1...v1.0.0
